@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050505">
+<title>Happy New Year, Khushi ✨</title>
+<style>
+:root{--gold:#e8c56b;--gold2:#fff0b5;--ink:#050505;--muted:#c8b98e}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--ink);color:#fff;font-family:Georgia,'Times New Roman',serif}
+body{overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;padding:28px 18px}
+.screen{display:none;width:min(760px,100%);text-align:center;animation:appear .9s ease both}
+.screen.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.kicker{font:600 .72rem/1.5 Arial,sans-serif;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+h1{font-size:clamp(2.7rem,10vw,6.5rem);line-height:.98;letter-spacing:.04em;margin:0;color:#f8e7b0;text-shadow:0 0 28px #d5a93d44}
+.name{font:600 clamp(1.5rem,5vw,2.6rem)/1.3 Arial,sans-serif;letter-spacing:.5em;color:var(--gold);margin:22px 0 42px;padding-left:.5em}
+button{border:1px solid var(--gold);color:#090909;background:linear-gradient(135deg,#f8e8ac,#c99a35);padding:15px 25px;min-width:190px;border-radius:2px;font:700 .78rem Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 26px #d8ad4a26;transition:transform .2s,box-shadow .2s}
+button:hover{transform:translateY(-2px);box-shadow:0 0 34px #d8ad4a55}
+button:focus-visible{outline:2px solid white;outline-offset:4px}
+.message{font-size:clamp(1.08rem,2.8vw,1.38rem);line-height:1.9;color:#eee5d1;text-align:left;white-space:normal}
+.message-card{border:1px solid #b78b3c88;background:linear-gradient(145deg,#11100d,#080808 65%);padding:clamp(24px,5vw,48px);box-shadow:0 18px 70px #000, inset 0 0 45px #c99a3508;position:relative}
+.message-card:before,.message-card:after{content:"✦";position:absolute;color:var(--gold);font-size:18px}
+.message-card:before{top:12px;left:16px}.message-card:after{bottom:12px;right:16px}
+.actions{margin-top:30px;text-align:center}
+.small-title{font:600 .72rem Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:22px}
+.recap-intro{font-size:clamp(1.5rem,4vw,2.2rem);color:var(--gold2);line-height:1.5;margin:0 auto 30px;max-width:620px}
+.timeline-wrap{width:min(850px,100%);margin:28px auto 0;opacity:0;transition:opacity .6s}
+.timeline{display:flex;justify-content:space-between;gap:4px;border-top:1px solid #b88c3f;margin:30px 0 0;padding-top:14px;position:relative}
+.month{font: .62rem Arial,sans-serif;color:#c8b98e;letter-spacing:.04em;flex:1}
+.month:first-child{text-align:left}.month:last-child{text-align:right}
+.rocket{position:absolute;top:-31px;left:0;font-size:30px;filter:drop-shadow(0 0 9px #e7bc58);transform:translateX(-12px)}
+@keyframes fly{0%{left:0;transform:translateX(-12px) rotate(0)}90%{transform:translateX(-12px) rotate(0)}100%{left:100%;transform:translateX(-100%) rotate(0)}}
+.landing-box{display:none;margin:55px auto 0;max-width:760px;text-align:left;opacity:0}
+.landing-box.show{display:block;animation:boxIn 1.3s ease forwards}
+@keyframes boxIn{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.box-label{text-align:center;font:600 .7rem Arial,sans-serif;letter-spacing:.3em;color:var(--gold);margin-bottom:20px}
+.final-note{font-size:clamp(1.05rem,2.5vw,1.25rem);line-height:1.9;color:#eee5d1}
+.end-mark{color:var(--gold);text-align:center;margin-top:28px;letter-spacing:.3em;font-size:.8rem}
+@media(max-width:520px){.name{letter-spacing:.35em}.message-card{padding:28px 22px}.month{font-size:.52rem}.timeline{gap:1px}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<main>
+<section class="screen active" id="welcome">
+  <div class="kicker">A little something for you</div>
+  <h1>HAPPY NEW YEAR</h1>
+  <div class="name">KHUSHI</div>
+  <button onclick="show('wish1')">open the message for you</button>
+</section>
+
+<section class="screen" id="wish1">
+  <div class="small-title">A wish for your 2027</div>
+  <div class="message-card"><div class="message">I genuinely wish ki yeh saal tumhari life ka sabse beautiful, happiest aur memorable year bane. May all your dreams come true, tumhari har mehnat rang laaye aur jo bhi wishes tumne dil mein chhupa kar rakhi hain, woh sab poori hon. May 2027 bring you endless happiness, beautiful memories, new opportunities and countless reasons to smile. 🥹❤️</div></div>
+  <div class="actions"><button onclick="show('wish2')">NEXT →</button></div>
+</section>
+
+<section class="screen" id="wish2">
+  <div class="small-title">One more thing...</div>
+  <div class="message-card"><div class="message">I hope this year makes you stronger, wiser and more confident. No matter how difficult things get, never lose hope, never stop believing in yourself and always keep that beautiful smile alive. May you achieve everything you deserve, experience things you've always wished for and find happiness in even the smallest moments. Stay strong, stay happy and keep shining. May 2027 truly be YOUR YEAR! ❤️✨</div></div>
+  <div class="actions"><button onclick="show('recap')">CONTINUE →</button></div>
+</section>
+
+<section class="screen" id="recap">
+  <div class="small-title">A little trip down memory lane</div>
+  <p class="recap-intro">Let's recap how we spent our time.</p>
+  <button id="startJourney" onclick="startRocket()">LET'S GO →</button>
+  <div class="timeline-wrap" id="timelineWrap">
+    <div class="timeline">
+      <div class="rocket" id="rocket">🚀</div>
+      <span class="month">JAN</span><span class="month">FEB</span><span class="month">MAR</span><span class="month">APR</span><span class="month">MAY</span><span class="month">JUN</span><span class="month">JUL</span><span class="month">AUG</span><span class="month">SEP</span><span class="month">OCT</span><span class="month">NOV</span><span class="month">DEC 2026</span>
+    </div>
+  </div>
+  <div class="landing-box" id="memoryBox">
+    <div class="message-card">
+      <div class="box-label">OUR LITTLE MEMORIES · 2026</div>
+      <div class="final-note">Waise toh zyada time humne reels share karne mein hi spend kiya hai, but honestly, woh bhi apne aap mein kaafi special raha. Kabhi lagta tha jaise koi war chal rahi ho, main apni reels ki troops bhej raha hoon aur tum haste hue emojis se defence kar rahi ho. 😂 Aur phir tumhara woh kehna ki "reel nahi bhejta tu" aur uske baad shuru hua mera daily "de reel, de reel!" wala mission. 😂 Sach mein, college ki woh halki-phulki mulaqatein, random conversations aur abhi recently hui humari mulaqat, yeh sab yaad karke achha lagta hai. Chhoti-chhoti cheezein hi kabhi-kabhi beautiful memories ban jaati hain, and I'm genuinely lucky ki humne itna time aur itne moments share kiye.</div>
+      <div class="actions"><button onclick="show('conclusion')">CONCLUSION →</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="conclusion">
+  <div class="small-title">Before the year ends...</div>
+  <div class="message-card">
+    <div class="final-note">Honestly, iss saal ki sabse achhi cheezon mein se ek tum jaise insan ko or krib se janne ko mila. Chahe humne zyada time reels share karne mein spend kiya ho but har ek memory apne aap mein special hai. Aur tumhari woh Instagram story pe likhna "WhatsApp dekh" 😂, whenever I remember it, automatically hasi aa jaati hai. Pata nahi tumhe realise hai ya nahi, but these little things genuinely mean a lot to me. Thank you for being there, for all the laughs, random conversations and beautiful memories throughout this year. I'm genuinely glad ki humari mulaqat hui. 🥹❤️<br><br>No matter how life changes or how busy we get, I hope humari yeh bonding aur friendship hamesha aisi hi bani rahe. May God never let this friendship come to an end and always keep us connected with the same laughter, madness and warmth. Rest God Knows.</div>
+    <div class="end-mark">HAPPY NEW YEAR 2027 ✦</div>
+    <div style="text-align:center;margin-top:18px;color:#e8c56b;font-size:clamp(1rem,2.8vw,1.2rem);line-height:1.7;font-style:italic;">Once again happy new year from your sweet friend Kush Chauhan😏</div>
+  </div>
+</section>
+</main>
+<script>
+function show(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ const el=document.getElementById(id); el.classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(id==='welcome') burst(innerWidth*.5,innerHeight*.28);
+}
+function startRocket(){
+ const wrap=document.getElementById('timelineWrap'), rocket=document.getElementById('rocket');
+ document.getElementById('startJourney').style.display='none';
+ wrap.style.opacity='1';
+ rocket.style.animation='fly 4.3s cubic-bezier(.2,.7,.25,1) forwards';
+ setTimeout(()=>{burst(innerWidth*.78,innerHeight*.42);document.getElementById('memoryBox').classList.add('show');},4400);
+}
+// Subtle, self-contained golden fireworks.
+const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');let W,H,particles=[];
+function resize(){W=canvas.width=innerWidth*devicePixelRatio;H=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+addEventListener('resize',resize);resize();
+function burst(x,y){for(let i=0;i<58;i++){let a=Math.PI*2*i/58,sp=1.1+Math.random()*3.1;particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:55+Math.random()*25,max:80,r:1+Math.random()*1.7})}}
+let tick=0;
+function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);tick++;
+ if(tick%150===0)burst(70+Math.random()*(innerWidth-140),70+Math.random()*innerHeight*.45);
+ particles=particles.filter(p=>p.life>0);
+ for(const p of particles){p.x+=p.vx;p.y+=p.vy;p.vy+=.018;p.vx*=.991;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=Math.random()>.25?'#f4d47c':'#fff0b5';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}
+ ctx.globalAlpha=1;requestAnimationFrame(draw)}
+draw();setTimeout(()=>burst(innerWidth*.2,innerHeight*.25),500);setTimeout(()=>burst(innerWidth*.8,innerHeight*.3),1500);
+</script>
+</body>
+</html>
